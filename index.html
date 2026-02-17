@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liguilla Pickleball</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏓 Liguilla Pickleball</h1>
+        </header>
+
+        <main id="app">
+            <section id="screen-initial" class="screen active">
+                <div class="card">
+                    <h2>Nueva Liguilla</h2>
+                    <form id="form-players-count">
+                        <label for="players-count">Número de jugadores (4-8):</label>
+                        <input type="number" id="players-count" min="4" max="8" value="4" required>
+                        <button type="submit" class="btn btn-primary">Continuar</button>
+                    </form>
+                </div>
+
+                <div class="card mt-2">
+                    <h2>Historial</h2>
+                    <button id="btn-show-history" class="btn btn-secondary">Ver historial</button>
+                    <button id="btn-show-stats" class="btn btn-secondary">Ver estadísticas</button>
+                </div>
+            </section>
+
+            <section id="screen-names" class="screen">
+                <div class="card">
+                    <h2>Introduce los nombres</h2>
+                    <form id="form-names">
+                        <div id="names-inputs"></div>
+                        <div class="button-group">
+                            <button type="button" class="btn btn-secondary" id="btn-back-initial">Volver</button>
+                            <button type="submit" class="btn btn-primary">Generar liguilla</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section id="screen-matches" class="screen">
+                <div class="card">
+                    <h2>Partidos</h2>
+                    <div id="matches-list"></div>
+                </div>
+
+                <div class="card mt-2">
+                    <h2>Clasificación</h2>
+                    <div id="standings-table"></div>
+                    <div class="button-group mt-2">
+                        <button id="btn-save-league" class="btn btn-primary">Guardar liguilla</button>
+                        <button id="btn-new-league" class="btn btn-secondary">Nueva liguilla</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="screen-history" class="screen">
+                <div class="card">
+                    <h2>Historial de liguillas</h2>
+                    <button id="btn-back-history" class="btn btn-secondary mb-2">Volver</button>
+                    <div id="history-list"></div>
+                </div>
+            </section>
+
+            <section id="screen-stats" class="screen">
+                <div class="card">
+                    <h2>Estadísticas globales</h2>
+                    <button id="btn-back-stats" class="btn btn-secondary mb-2">Volver</button>
+                    <div class="filter-group">
+                        <label for="month-filter">Filtrar por mes:</label>
+                        <select id="month-filter">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div id="stats-table"></div>
+                </div>
+            </section>
+
+            <section id="screen-detail" class="screen">
+                <div class="card">
+                    <h2>Detalle de liguilla</h2>
+                    <button id="btn-back-detail" class="btn btn-secondary mb-2">Volver al historial</button>
+                    <div id="detail-content"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <p id="modal-message"></p>
+            <div class="button-group">
+                <button id="modal-confirm" class="btn btn-primary">Confirmar</button>
+                <button id="modal-cancel" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="logic.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
